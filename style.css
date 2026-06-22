@@ -1,0 +1,177 @@
+/* style.css ---------------------------------------------------------- */
+:root{
+  --bg:#F7F5F2;
+  --surface:#FFFFFF;
+  --text:#1B1F3B;
+  --muted:#6B7088;
+  --accent:#6610F2;     /* morado oficial Payphone */
+  --accent-dark:#4C0ED1;
+  --success:#0EA47A;
+  --success-bg:#E7F8F2;
+  --error:#E63946;
+  --error-bg:#FDECEE;
+  --border:#E7E4DD;
+  --radius:14px;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  padding:48px 16px;
+  min-height:100vh;
+}
+
+.layout{
+  width:100%;
+  max-width:920px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+.brand .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+}
+.brand span{
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--muted);
+  font-size:14px;
+  text-transform:uppercase;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:24px;
+}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr;}
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+}
+
+h1{
+  font-size:22px;
+  margin:0 0 4px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 24px;
+}
+
+.order-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.order-row:last-of-type{border-bottom:none;}
+.order-row .label{font-weight:600;}
+.order-row .desc{color:var(--muted);font-size:13px;margin-top:2px;}
+
+.totals{margin-top:18px;}
+.totals .line{
+  display:flex;justify-content:space-between;
+  padding:6px 0;font-size:14px;color:var(--muted);
+}
+.totals .line.total{
+  font-size:18px;font-weight:700;color:var(--text);
+  border-top:1px solid var(--border);
+  margin-top:8px;padding-top:14px;
+}
+
+.badge{
+  display:inline-block;
+  font-size:12px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:999px;
+  background:#F0EAFE;
+  color:var(--accent-dark);
+  margin-bottom:14px;
+}
+
+.meta-id{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:18px;
+  word-break:break-all;
+}
+
+/* ---- resultado de la confirmación ---- */
+.result-icon{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:16px;
+}
+.result-icon.ok{background:var(--success-bg);color:var(--success);}
+.result-icon.fail{background:var(--error-bg);color:var(--error);}
+
+.status-title{font-size:20px;font-weight:700;margin:0 0 4px;}
+.status-title.ok{color:var(--success);}
+.status-title.fail{color:var(--error);}
+
+table.detail{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  font-size:14px;
+}
+table.detail td{
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+table.detail td:first-child{
+  color:var(--muted);
+  width:42%;
+}
+table.detail td:last-child{
+  font-weight:600;
+  text-align:right;
+}
+
+.raw{
+  margin-top:22px;
+  background:#11142B;
+  color:#D8E0FF;
+  padding:16px;
+  border-radius:10px;
+  font-size:12px;
+  overflow-x:auto;
+  white-space:pre-wrap;
+  word-break:break-all;
+}
+.raw-label{
+  font-size:12px;
+  color:var(--muted);
+  margin:18px 0 6px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+
+.btn-back{
+  display:inline-block;
+  margin-top:24px;
+  color:var(--accent-dark);
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+}
